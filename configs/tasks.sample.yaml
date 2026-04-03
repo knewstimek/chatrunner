@@ -1,0 +1,17 @@
+tasks:
+  build:
+    command: "go build ./..."
+    description: "Build the project"
+
+  test:
+    command: "go test ./..."
+    depends_on: [build]
+    description: "Run tests after build"
+
+  lint:
+    command: "go vet ./..."
+    description: "Run go vet"
+
+  check:
+    depends_on: [build, lint, test]
+    description: "Full check pipeline"
